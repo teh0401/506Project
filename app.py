@@ -31,7 +31,11 @@ def format_compact(n: float) -> str:
 # ----------------------------
 @st.cache_data
 def load_data():
-    path_venuedata = "tag_venue_space_data_with_price.csv"
+    downloads = Path.home() / "Downloads"
+    # prefer project folder first, then check Downloads
+    path_venuedata = Path("tag_venue_space_data_with_price.csv")
+    if not path_venuedata.exists():
+        path_venuedata = downloads / "tag_venue_space_data_with_price.csv"
     if not path_venuedata.exists():
         st.error(f"Venue dataset not found: {path_venuedata}")
         return pd.DataFrame(), pd.DataFrame()
@@ -41,7 +45,10 @@ def load_data():
     if 'catering_offered' in df.columns:
         df['catering_offered'] = df['catering_offered'].astype(str).str.replace("‚Äô", "'", regex=False)
 
-    path_social = "Instagram_Analytics.csv"
+    path_social = Path("Instagram_Analytics.csv")
+    # if not in project folder, check Downloads
+    if not path_social.exists():
+        path_social = downloads / "Instagram_Analytics.csv"
 
     df_social = pd.DataFrame()
     if path_social.exists():
