@@ -120,8 +120,10 @@ df, df_social = load_data()
 
 # ----------------------------
 # Logo and Title
-# ----------------------------
-logo = Image.open("/Users/siaeukrong/Downloads/logo.png")
+# ---------------------------- 
+downloads = Path.home() / "Downloads"
+
+logo = Image.open(downloads / "logo.png")
 st.image(logo, width=500)
 st.markdown("## Moments to Remember, Beautifully Planned")
 
